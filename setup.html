@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set up your interview · AI Interview Coach</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="site-header">
+      <a class="brand" href="setup.html"><span class="brand-mark">IC</span>Interview Coach</a>
+      <span class="header-meta">Step 1 of 3</span>
+    </header>
+
+    <section class="card">
+      <h1>Practise a technical interview</h1>
+      <p class="lead">Pick a topic and a level. The interviewer asks up to 6 questions, one at a time, and reacts to each answer. You get a report at the end.</p>
+
+      <form action="interview.html" method="get">
+        <div class="field">
+          <label class="label" for="topic">Topic</label>
+          <input type="text" id="topic" name="topic" maxlength="80" required value="SQL joins and indexes">
+          <div class="hint">
+            <span>Be specific: "React hooks" works better than "frontend".</span>
+            <span>21 / 80</span>
+          </div>
+          <div class="examples">
+            <span>Try:</span>
+            <span class="chip">JavaScript closures</span>
+            <span class="chip">Python lists and dicts</span>
+            <span class="chip">REST API design</span>
+            <span class="chip">Binary search</span>
+          </div>
+        </div>
+
+        <fieldset class="field">
+          <legend class="label">Difficulty</legend>
+          <div class="segmented">
+            <input type="radio" id="easy" name="difficulty" value="Easy">
+            <label for="easy">Easy<small>Core ideas</small></label>
+
+            <input type="radio" id="medium" name="difficulty" value="Medium" checked>
+            <label for="medium">Medium<small>Applied</small></label>
+
+            <input type="radio" id="hard" name="difficulty" value="Hard">
+            <label for="hard">Hard<small>Edge cases</small></label>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn btn-primary btn-block">Start interview</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li>The interviewer asks your first question about the topic.</li>
+        <li>You answer in your own words. It tells you how strong the answer was, then digs deeper or moves on.</li>
+        <li>After 6 questions you see a score out of 100, a Pass or Fail, and what to revise.</li>
+      </ol>
+    </section>
+
+    <nav class="mock-nav" aria-label="Mockup pages">
+      Mockups: <a href="setup.html">Setup</a> · <a href="interview.html">Interview</a> · <a href="report.html">Report</a>
+    </nav>
+  </main>
+</body>
+</html>

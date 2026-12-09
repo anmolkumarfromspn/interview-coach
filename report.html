@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your report · AI Interview Coach</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="site-header">
+      <a class="brand" href="setup.html"><span class="brand-mark">IC</span>Interview Coach</a>
+      <span class="header-meta">Step 3 of 3</span>
+    </header>
+
+    <section class="card score-card score-high">
+      <div class="score-label">Your score</div>
+      <div class="score-row">
+        <div class="score">72<small> / 100</small></div>
+        <div class="verdict">Pass</div>
+      </div>
+      <div class="score-bar" aria-hidden="true"><span style="width: 72%"></span></div>
+      <div class="meta-row">
+        <span>SQL joins and indexes</span>
+        <span>Medium</span>
+        <span>6 questions</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Strengths</h2>
+      <ul class="list">
+        <li>Explained INNER JOIN and LEFT JOIN clearly, with a correct real-world example.</li>
+        <li>Knew that one row matching several rows multiplies the rows in the result.</li>
+        <li>Picked sensible columns to index, such as foreign keys used in joins.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Things to improve</h2>
+      <ul class="list list-muted">
+        <li>Always mention the cost of an index: slower inserts and updates, and extra storage.</li>
+        <li>On question 4 you missed the leftmost-prefix rule for composite indexes.</li>
+        <li>When you talk about speed, back it up with a query plan or a rough number.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Topics to revise</h2>
+      <ul class="tags">
+        <li>Composite indexes</li>
+        <li>Leftmost-prefix rule</li>
+        <li>Reading EXPLAIN output</li>
+        <li>Covering indexes</li>
+        <li>GROUP BY with joins</li>
+      </ul>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="setup.html">Start a new interview</a>
+        <a class="btn btn-secondary" href="interview.html">Retry this topic</a>
+      </div>
+    </section>
+
+    <nav class="mock-nav" aria-label="Mockup pages">
+      Mockups: <a href="setup.html">Setup</a> · <a href="interview.html">Interview</a> · <a href="report.html">Report</a>
+    </nav>
+  </main>
+</body>
+</html>

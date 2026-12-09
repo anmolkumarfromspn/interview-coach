@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interview · AI Interview Coach</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="site-header">
+      <a class="brand" href="setup.html"><span class="brand-mark">IC</span>Interview Coach</a>
+      <span class="header-meta">SQL joins and indexes · Medium</span>
+    </header>
+
+    <section class="card">
+      <div class="status" role="status">
+        <strong>Question 4 of 6</strong>
+        <span>About 5 minutes left</span>
+      </div>
+      <div class="progress" aria-hidden="true"><span style="width: 66%"></span></div>
+
+      <div class="chat" aria-label="Interview conversation">
+        <div class="msg msg-ai">
+          <div class="msg-who">Interviewer</div>
+          <div class="bubble">
+            <p>Let's start simple. What's the difference between an <code>INNER JOIN</code> and a <code>LEFT JOIN</code>? A small example would help.</p>
+          </div>
+        </div>
+
+        <div class="msg msg-user">
+          <div class="msg-who">You</div>
+          <div class="bubble">
+            <p>An INNER JOIN only keeps rows that match in both tables. A LEFT JOIN keeps every row from the left table, and fills the right side with NULL when there's no match. So customers LEFT JOIN orders would still show a customer who never ordered.</p>
+          </div>
+        </div>
+
+        <div class="msg msg-ai">
+          <div class="msg-who">Interviewer</div>
+          <div class="bubble">
+            <span class="feedback">Strong answer</span>
+            <p>Clear, and the example is exactly right. Follow-up: if one customer has three matching orders, how many rows does that customer produce in the result?</p>
+          </div>
+        </div>
+
+        <div class="msg msg-user">
+          <div class="msg-who">You</div>
+          <div class="bubble">
+            <p>Three rows, one for each order. The customer's columns are repeated on each row.</p>
+          </div>
+        </div>
+
+        <div class="msg msg-ai">
+          <div class="msg-who">Interviewer</div>
+          <div class="bubble">
+            <span class="feedback">Good</span>
+            <p>Correct. Moving on to indexes. When would you add an index to a column, and what does it cost you?</p>
+          </div>
+        </div>
+
+        <div class="msg msg-user">
+          <div class="msg-who">You</div>
+          <div class="bubble">
+            <p>I'd add one on columns I filter or join on a lot, like <code>orders.customer_id</code>. It makes those lookups much faster because the database doesn't scan the whole table.</p>
+          </div>
+        </div>
+
+        <div class="msg msg-ai">
+          <div class="msg-who">Interviewer</div>
+          <div class="bubble">
+            <span class="feedback feedback-neutral">Partly right</span>
+            <p>The "when" is good, but you skipped the cost: every index slows down inserts and updates and takes extra storage.</p>
+            <p>Next question. You have an index on <code>(last_name, first_name)</code>. Will a query that filters only on <code>first_name</code> use it? Why or why not?</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="notice" role="alert">
+        <strong>The interviewer is busy right now.</strong>
+        Your answer has not been lost. Wait a few seconds, then press Send again.
+      </div>
+
+      <form class="composer">
+        <label class="label" for="answer">Your answer</label>
+        <textarea id="answer" name="answer">I think yes, because first_name is part of the index, so the database can still use it to find the rows.</textarea>
+        <div class="composer-actions">
+          <a class="link" href="report.html">End interview early</a>
+          <button type="button" class="btn btn-primary">Send</button>
+        </div>
+      </form>
+    </section>
+
+    <nav class="mock-nav" aria-label="Mockup pages">
+      Mockups: <a href="setup.html">Setup</a> · <a href="interview.html">Interview</a> · <a href="report.html">Report</a>
+    </nav>
+  </main>
+</body>
+</html>

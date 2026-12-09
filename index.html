@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Interview Coach</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="banner" id="error-banner" role="alert" hidden>
+    <span id="error-text"></span>
+    <button type="button" class="banner-close" id="error-close" aria-label="Dismiss">&times;</button>
+  </div>
+
+  <main class="page">
+    <header class="site-header">
+      <span class="brand"><span class="brand-mark">IC</span>Interview Coach</span>
+      <span class="header-meta" id="header-meta">Step 1 of 3</span>
+    </header>
+
+    <!-- Screen 1: Setup -->
+    <div id="screen-setup">
+      <section class="card">
+        <h1>Practise a technical interview</h1>
+        <p class="lead">Pick a topic and a level. The interviewer asks up to 6 questions, one at a time, and reacts to each answer. You get a report at the end.</p>
+
+        <form id="setup-form" novalidate>
+          <div class="field">
+            <label class="label" for="topic">Topic</label>
+            <input type="text" id="topic" name="topic" maxlength="80" placeholder="e.g. SQL joins and indexes" autocomplete="off">
+            <div class="hint">
+              <span>Be specific: "React hooks" works better than "frontend".</span>
+              <span id="topic-count">0 / 80</span>
+            </div>
+            <div class="examples">
+              <span>Try:</span>
+              <button type="button" class="chip" data-topic="JavaScript closures">JavaScript closures</button>
+              <button type="button" class="chip" data-topic="Python lists and dicts">Python lists and dicts</button>
+              <button type="button" class="chip" data-topic="REST API design">REST API design</button>
+              <button type="button" class="chip" data-topic="Binary search">Binary search</button>
+            </div>
+          </div>
+
+          <fieldset class="field">
+            <legend class="label">Difficulty</legend>
+            <div class="segmented">
+              <input type="radio" id="easy" name="difficulty" value="Easy">
+              <label for="easy">Easy<small>Core ideas</small></label>
+
+              <input type="radio" id="medium" name="difficulty" value="Medium" checked>
+              <label for="medium">Medium<small>Applied</small></label>
+
+              <input type="radio" id="hard" name="difficulty" value="Hard">
+              <label for="hard">Hard<small>Edge cases</small></label>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn btn-primary btn-block" id="start-btn">Start interview</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li>The interviewer asks your first question about the topic.</li>
+          <li>You answer in your own words. It tells you how strong the answer was, then digs deeper or moves on.</li>
+          <li>At the end you see a score out of 100, a Pass or Fail, and what to revise.</li>
+        </ol>
+      </section>
+    </div>
+
+    <!-- Screen 2: Interview -->
+    <div id="screen-interview" hidden>
+      <section class="card">
+        <div class="status">
+          <strong id="status-text" role="status">Question 1</strong>
+        </div>
+        <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+        <div class="chat" id="chat" role="log" aria-live="polite" aria-label="Interview conversation"></div>
+
+        <form class="composer" id="answer-form" novalidate>
+          <label class="label" for="answer">Your answer</label>
+          <textarea id="answer" name="answer" placeholder="Type your answer. Ctrl+Enter sends."></textarea>
+          <div class="composer-actions">
+            <button type="button" class="link-button" id="end-early">End interview early</button>
+            <button type="submit" class="btn btn-primary" id="send-btn">Send</button>
+          </div>
+        </form>
+
+        <div class="finished" id="finished" hidden>
+          <p>That was the last question. Your report is ready.</p>
+          <button type="button" class="btn btn-primary btn-block" id="report-btn">See my report</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Screen 3: Report -->
+    <div id="screen-report" hidden>
+      <section class="card score-card" id="score-card">
+        <div class="score-label">Your score</div>
+        <div class="score-row">
+          <div class="score"><span id="score-value">0</span><small> / 100</small></div>
+          <div class="verdict" id="verdict"></div>
+        </div>
+        <div class="score-bar" aria-hidden="true"><span id="score-bar"></span></div>
+        <div class="meta-row" id="report-meta"></div>
+      </section>
+
+      <section class="card">
+        <h2>Strengths</h2>
+        <ul class="list" id="strengths"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Things to improve</h2>
+        <ul class="list list-muted" id="improvements"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Topics to revise</h2>
+        <ul class="tags" id="revise"></ul>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="new-btn">Start a new interview</button>
+          <button type="button" class="btn btn-secondary" id="retry-btn">Retry this topic</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
